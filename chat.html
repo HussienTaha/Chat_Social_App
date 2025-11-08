@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ChatApp</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: linear-gradient(135deg, #0a0f1a, #1a1f2b);
+        color: #fff;
+        font-family: "Poppins", sans-serif;
+        min-height: 100vh;
+      }
+
+      /* ===== Header ===== */
+      .header {
+        background: linear-gradient(90deg, #007bff, #00d084);
+        border-radius: 20px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      .profileSection {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* صورة البروفايل صغيرة */
+      .profileImage {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        object-fit: cover;
+        transition: 0.3s;
+      }
+
+      #userName {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #fff;
+      }
+
+      .toggleButtons {
+        display: flex;
+        gap: 10px;
+      }
+
+      .toggleButtons button {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        border: none;
+        padding: 6px 15px;
+        border-radius: 10px;
+        transition: 0.3s;
+        font-weight: 600;
+      }
+
+      .toggleButtons button:hover {
+        background: #fff;
+        color: #007bff;
+      }
+
+      /* ===== Chat Area ===== */
+      .chatContainer {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 15px;
+        overflow: hidden;
+        height: 500px;
+        display: flex;
+        flex-direction: column;
+        margin-top: 20px;
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+      }
+
+      .messageList {
+        flex: 1;
+        overflow-y: auto;
+        padding: 15px;
+        scrollbar-width: thin;
+        scrollbar-color: #00d084 #1a1f2b;
+      }
+
+      .messageList::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .messageList::-webkit-scrollbar-thumb {
+        background: #00d084;
+        border-radius: 10px;
+      }
+
+      .messageForm {
+        background: rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      #messageBody {
+        flex: 1;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 15px;
+        font-size: 1rem;
+        outline: none;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        transition: all 0.3s;
+      }
+
+      #messageBody:focus {
+        background: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 0 5px #00d084;
+      }
+
+      /* زر الإرسال أيقونة */
+      #sendMessage {
+        background: linear-gradient(135deg, #00d084, #009f67);
+        border: none;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        color: #fff;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 10px;
+        transition: 0.3s;
+        cursor: pointer;
+      }
+
+      #sendMessage:hover {
+        background: linear-gradient(135deg, #00ff9d, #00b37a);
+        transform: scale(1.05);
+        box-shadow: 0 0 10px #00d084aa;
+      }
+
+      /* الصور في الشات، الأصدقاء، والجروبات تبقى أيقونات */
+      .chatUser img,
+      .chatGroup img,
+      .messageList img {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 10px;
+        vertical-align: middle;
+        transition: 0.3s;
+      }
+
+      .chatUser img:hover,
+      .chatGroup img:hover,
+      .messageList img:hover {
+        transform: scale(1.1);
+      }
+
+      /* ===== Side Sections ===== */
+      .chatUsers {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 15px;
+        height: 250px;
+        overflow-y: auto;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .chatUser {
+        background: rgba(0, 208, 132, 0.15);
+        border-radius: 10px;
+        padding: 10px;
+        margin: 6px 0;
+        cursor: pointer;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+      }
+
+      .chatUser:hover {
+        background: rgba(0, 208, 132, 0.3);
+        transform: translateX(5px);
+      }
+
+      .groupsHead {
+        color: #00d084;
+        border-left: 4px solid #00d084;
+        padding-left: 10px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      @media (max-width: 768px) {
+        .header {
+          flex-direction: column;
+          text-align: center;
+          gap: 15px;
+        }
+
+        #userName {
+          font-size: 1rem;
+        }
+
+        .chatContainer {
+          height: 400px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container py-4">
+      <div class="header mb-4">
+        <div class="profileSection">
+          <img id="profileImage" class="profileImage" src="" alt="Profile" />
+          <h1 id="userName">User Name</h1>
+        </div>
+        <div class="toggleButtons">
+          <button id="showFriends">Friends</button>
+          <button id="showGroups">Groups</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="chatContainer">
+            <div id="messageList" class="messageList my-1"></div>
+            <div class="messageForm p-2">
+              <input
+                id="messageBody"
+                type="text"
+                placeholder="Type a message..."
+              />
+              <!-- زر الإرسال: أيقونة تعبر عن Send Message -->
+              <button id="sendMessage">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="friendsSection">
+            <h3 class="groupsHead">Friends:</h3>
+            <div id="chatUsers" class="chatUsers my-2 p-3"></div>
+          </div>
+
+          <div class="groupsSection mt-4">
+            <h3 class="groupsHead">Groups:</h3>
+            <div id="chatGroups" class="chatUsers my-2 p-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- الصوت يشتغل عند الإرسال والاستقبال -->
+      <audio id="notifyTone" src="./sounds/notify.wav"></audio>
+    </div>
+
+    <script src="./node_modules/jwt-decode/build/jwt-decode.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="./node_modules/socket.io/client-dist/socket.io.min.js"></script>
+
+    <script src="./js/chat.js"></script>
+    <script>
+      // الصوت مرتبط بالـ JS الحالي
+      const notifyTone = document.getElementById('notifyTone');
+
+      function playNotifySound() {
+        notifyTone.currentTime = 0;
+        notifyTone.play();
+      }
+
+      // عند الضغط على زر الإرسال
+      document.getElementById('sendMessage').addEventListener('click', () => {
+        playNotifySound();
+      });
+
+      // عند استقبال الرسائل من JS الحالي
+      // فقط استدعاء playNotifySound() بعد إضافة الرسالة للـ DOM
+    </script>
+  </body>
+</html>
